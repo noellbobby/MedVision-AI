@@ -1,0 +1,68 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+
+# Jupyter and Google Colab
+.ipynb_checkpoints/
+
+# Raw datasets
+dataset/*
+!dataset/README.md
+
+# Trained model weights
+*.pt
+*.pth
+*.h5
+*.keras
+*.onnx
+*.ckpt
+*.safetensors
+
+# Large compressed files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Angular and Node.js
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# Backend temporary files
+uploads/
+*.sqlite3
+*.db
+
+# Logs
+*.log
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build files
+build/
+*.egg-info/
