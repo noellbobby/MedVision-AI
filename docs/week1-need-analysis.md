@@ -22,9 +22,9 @@ and Machine Learning
 
 | Name | Register Number |
 |---|---|
-| Noel Bobby | 2562158 |
-| Aswin Shaji | 2562128 |
 | Antal Jose | 2562127 |
+| Aswin Shaji | 2562128 |
+| Noel Bobby | 2562158 |
 
 ## GitHub Repository
 
