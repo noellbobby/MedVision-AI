@@ -1,0 +1,42 @@
+# Deep Learning
+torch
+torchvision
+
+# Data Processing
+numpy
+pandas
+Pillow
+opencv-python
+
+# Machine Learning and Evaluation
+scikit-learn
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Explainable AI
+grad-cam
+
+# Backend Development
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# Database
+sqlalchemy
+pymysql
+
+# Environment Configuration
+python-dotenv
+
+# API Testing
+pytest
+httpx
+
+# Dataset Management
+kaggle
+
+# Research Notebooks
+jupyter
