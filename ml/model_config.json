@@ -1,0 +1,75 @@
+{
+    "project": "MedVision AI",
+    "model_name": "MedVisionCNN",
+    "task": "Chest X-Ray Classification",
+    "model_type": "Custom Baseline CNN",
+    "training_status": "Untrained",
+    "random_seed": 42,
+    "input": {
+        "channels": 1,
+        "height": 224,
+        "width": 224
+    },
+    "architecture": {
+        "convolutional_blocks": 4,
+        "feature_channels": [
+            16,
+            32,
+            64,
+            128
+        ],
+        "kernel_size": 3,
+        "convolution_stride": 1,
+        "padding": 1,
+        "batch_normalization": true,
+        "activation": "ReLU",
+        "pooling": "MaxPool2d",
+        "pooling_kernel_size": 2,
+        "pooling_stride": 2,
+        "adaptive_average_pooling": [
+            1,
+            1
+        ],
+        "classifier_features": [
+            128,
+            64,
+            2
+        ],
+        "dropout": 0.3
+    },
+    "output": {
+        "num_classes": 2,
+        "class_mapping": {
+            "NORMAL": 0,
+            "PNEUMONIA": 1
+        },
+        "output_type": "Raw logits"
+    },
+    "parameters": {
+        "total": 106018,
+        "trainable": 106018,
+        "non_trainable": 0,
+        "parameter_memory_mib": 0.40442657470703125
+    },
+    "loss_function": {
+        "name": "CrossEntropyLoss",
+        "class_weighted": true,
+        "class_weights": [
+            1.7694804668426514,
+            0.6969309449195862
+        ]
+    },
+    "verification": {
+        "architecture_verified": true,
+        "forward_pass_verified": true,
+        "backward_pass_verified": true,
+        "valid_gradient_tensors": 20,
+        "missing_gradients": 0,
+        "invalid_gradients": 0
+    },
+    "framework": {
+        "name": "PyTorch",
+        "version": "2.14.1+cpu",
+        "development_device": "cpu"
+    }
+}
