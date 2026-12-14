@@ -1,9 +1,19 @@
 <section class="analyze-page">
-    <div class="page-header">
-        <span class="badge">Diagnostic Workbench • Research Prototype</span>
-        <h1>Medical Image Analysis</h1>
-        <p>Select an imaging modality, upload a radiograph or scan, and inspect model predictions with Grad-CAM
-            explainability.</p>
+    <div class="page-header-row">
+        <div class="page-header">
+            <span class="badge">Diagnostic Workbench • Research Prototype</span>
+            <h1>Medical Image Analysis</h1>
+            <p>Select an imaging modality, upload a radiograph or scan, and inspect model predictions with Grad-CAM
+                explainability.</p>
+        </div>
+
+        <button type="button" class="api-status-pill" [class.online]="backendOnline === true" (click)="pingBackend()"
+            title="Click to re-check FastAPI server">
+            <span class="dot"></span>
+            <span *ngIf="backendOnline === null">Checking FastAPI...</span>
+            <span *ngIf="backendOnline === true">FastAPI Connected (:8000)</span>
+            <span *ngIf="backendOnline === false">Demo Mode (API Offline)</span>
+        </button>
     </div>
 
     <!-- Step 1: Modality Selector -->
@@ -30,7 +40,6 @@
                 <button *ngIf="imagePreviewUrl" type="button" class="link-btn" (click)="clearImage()">Reset</button>
             </div>
 
-            <!-- Dropzone -->
             <div *ngIf="!imagePreviewUrl" class="dropzone" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
                 (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
                 <input #fileInput type="file" accept="image/png, image/jpeg" hidden (change)="onFileSelected($event)" />
@@ -40,7 +49,6 @@
                 <p class="drop-sub">or click to browse • PNG, JPG, JPEG up to 10 MB</p>
             </div>
 
-            <!-- Preview Box -->
             <div *ngIf="imagePreviewUrl" class="preview-wrapper">
                 <img [src]="imagePreviewUrl" alt="Uploaded medical scan preview" class="scan-preview" />
                 <div class="file-meta">
@@ -100,8 +108,17 @@
                         <span>Grad-CAM Spatial Activation Map</span>
                         <span class="tag">{{ result.isDemoFallback ? 'Demo Fallback' : 'Live API' }}</span>
                     </div>
-                    <img *ngIf="result.gradcamSrc" [src]="result.gradcamSrc" alt="Grad-CAM activation overlay"
-                        class="scan-preview" style="margin-bottom: 0.65rem;" />
+
+                    <div *ngIf="result.gradcamSrc" class="overlay-stage">
+                        <img *ngIf="imagePreviewUrl" [src]="imagePreviewUrl" alt="Base scan" class="scan-preview" />
+                        <img [src]="result.gradcamSrc" alt="Grad-CAM activation overlay"
+                            class="scan-preview heatmap-layer" [style.opacity]="heatmapOpacity / 100" />
+                        <div class="slider-row">
+                            <label for="opacityRange">Heatmap Opacity: {{ heatmapOpacity }}%</label>
+                            <input id="opacityRange" type="range" min="0" max="100" [(ngModel)]="heatmapOpacity" />
+                        </div>
+                    </div>
+
                     <p>{{ result.notes }}</p>
                 </div>
             </div>

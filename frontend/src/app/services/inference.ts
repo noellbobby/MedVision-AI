@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, catchError, map, of } from 'rxjs';
 
 export interface PredictionResponse {
     modality: string;
@@ -17,6 +17,13 @@ export interface PredictionResponse {
 export class InferenceService {
     private http = inject(HttpClient);
     private readonly apiBaseUrl = 'http://localhost:8000';
+
+    checkBackendHealth(): Observable<boolean> {
+        return this.http.get(`${this.apiBaseUrl}/health`).pipe(
+            map(() => true),
+            catchError(() => of(false))
+        );
+    }
 
     analyzeScan(file: File, modality: 'xray' | 'mri'): Observable<PredictionResponse> {
         const formData = new FormData();

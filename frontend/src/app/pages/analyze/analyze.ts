@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { InferenceService } from '../../services/inference';
 import { HistoryService } from '../../services/history';
 
@@ -14,21 +15,34 @@ interface AnalysisResult {
 
 @Component({
   selector: 'app-analyze',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './analyze.html',
   styleUrl: './analyze.css'
 })
-export class Analyze {
+export class Analyze implements OnInit {
   private inferenceService = inject(InferenceService);
   private historyService = inject(HistoryService);
 
+  backendOnline: boolean | null = null;
   selectedModality: 'xray' | 'mri' = 'xray';
   selectedFile: File | null = null;
   imagePreviewUrl: string | null = null;
   errorMessage: string | null = null;
   isDragging = false;
   isAnalyzing = false;
+  heatmapOpacity = 75;
   result: AnalysisResult | null = null;
+
+  ngOnInit(): void {
+    this.pingBackend();
+  }
+
+  pingBackend(): void {
+    this.backendOnline = null;
+    this.inferenceService.checkBackendHealth().subscribe((isUp) => {
+      this.backendOnline = isUp;
+    });
+  }
 
   selectModality(modality: 'xray' | 'mri'): void {
     this.selectedModality = modality;
@@ -107,6 +121,7 @@ export class Analyze {
     this.inferenceService.analyzeScan(currentFile, this.selectedModality).subscribe({
       next: (res) => {
         this.isAnalyzing = false;
+        this.backendOnline = true;
         const gradcamSrc = res.gradcam_base64
           ? `data:image/png;base64,${res.gradcam_base64}`
           : res.gradcam_url || null;
@@ -130,6 +145,7 @@ export class Analyze {
       },
       error: () => {
         this.isAnalyzing = false;
+        this.backendOnline = false;
         if (this.selectedModality === 'xray') {
           this.result = {
             modality: 'Chest X-Ray (Stage 1 CNN)',
