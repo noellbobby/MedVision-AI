@@ -1,0 +1,55 @@
+<section class="history-page">
+    <div class="header-row">
+        <div>
+            <span class="badge">Session & Archive Log • Sample Data</span>
+            <h1>Analysis History</h1>
+            <p>Review prior medical scan evaluations, confidence scores, and modality breakdowns.</p>
+        </div>
+        <a routerLink="/analyze" class="btn-primary">+ New Analysis</a>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-bar">
+        <button type="button" class="filter-pill" [class.active]="selectedFilter === 'ALL'" (click)="setFilter('ALL')">
+            All Scans ({{ records.length }})
+        </button>
+        <button type="button" class="filter-pill" [class.active]="selectedFilter === 'Chest X-Ray'"
+            (click)="setFilter('Chest X-Ray')">
+            Chest X-Ray
+        </button>
+        <button type="button" class="filter-pill" [class.active]="selectedFilter === 'Brain MRI'"
+            (click)="setFilter('Brain MRI')">
+            Brain MRI
+        </button>
+    </div>
+
+    <!-- Records Table -->
+    <div class="table-card">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Run ID</th>
+                    <th>Date & Time</th>
+                    <th>Scan File</th>
+                    <th>Modality</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of filteredRecords">
+                    <td class="mono">{{ item.id }}</td>
+                    <td class="muted">{{ item.timestamp }}</td>
+                    <td>{{ item.fileName }}</td>
+                    <td>
+                        <span class="mod-tag" [class.mri]="item.modality === 'Brain MRI'">{{ item.modality }}</span>
+                    </td>
+                    <td class="pred-cell" [class.alert]="item.prediction.includes('Detected')">
+                        {{ item.prediction }}
+                    </td>
+                    <td class="mono">{{ item.confidence }}%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

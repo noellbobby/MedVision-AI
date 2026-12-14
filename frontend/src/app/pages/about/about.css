@@ -1,0 +1,98 @@
+.about-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 6% 4rem;
+}
+
+.page-header {
+    margin-bottom: 2.25rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background-color: rgba(53, 214, 232, 0.12);
+    border: 1px solid rgba(53, 214, 232, 0.35);
+    color: #35d6e8;
+    font-size: 0.8rem;
+    margin-bottom: 0.65rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.page-header p {
+    color: #94a3b8;
+    font-size: 0.98rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.info-card {
+    background-color: #10243b;
+    border: 1px solid rgba(109, 158, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.75rem;
+}
+
+.info-card h2 {
+    font-size: 1.2rem;
+    color: #35d6e8;
+    margin-bottom: 0.85rem;
+}
+
+.info-card p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.arch-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: #cbd5e1;
+    font-size: 0.94rem;
+}
+
+.arch-list strong {
+    color: #f8fafc;
+}
+
+.team-section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.member-card {
+    background-color: #10243b;
+    border: 1px solid rgba(53, 214, 232, 0.22);
+    border-radius: 10px;
+    padding: 1.35rem;
+}
+
+.member-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.role {
+    color: #6d9eff;
+    font-size: 0.88rem;
+    font-weight: 500;
+}

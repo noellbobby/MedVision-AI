@@ -1,0 +1,108 @@
+<section class="analyze-page">
+    <div class="page-header">
+        <span class="badge">Diagnostic Workbench • Research Prototype</span>
+        <h1>Medical Image Analysis</h1>
+        <p>Select an imaging modality, upload a radiograph or scan, and inspect model predictions with Grad-CAM
+            explainability.</p>
+    </div>
+
+    <!-- Step 1: Modality Selector -->
+    <div class="modality-bar">
+        <button type="button" class="modality-btn" [class.active]="selectedModality === 'xray'"
+            (click)="selectModality('xray')">
+            <span class="mod-title">Chest X-Ray</span>
+            <span class="mod-sub">Stage 1 • Pneumonia Classification + Grad-CAM</span>
+        </button>
+
+        <button type="button" class="modality-btn" [class.active]="selectedModality === 'mri'"
+            (click)="selectModality('mri')">
+            <span class="mod-title">Brain MRI</span>
+            <span class="mod-sub">Stage 2 • Tumour Segmentation (Preview)</span>
+        </button>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="workspace-grid">
+        <!-- Left Card: Upload & Preview -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>1. Input Scan</h2>
+                <button *ngIf="imagePreviewUrl" type="button" class="link-btn" (click)="clearImage()">Reset</button>
+            </div>
+
+            <!-- Dropzone -->
+            <div *ngIf="!imagePreviewUrl" class="dropzone" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
+                <input #fileInput type="file" accept="image/png, image/jpeg" hidden (change)="onFileSelected($event)" />
+                <div class="upload-icon">⬆</div>
+                <p class="drop-title">Drag & drop a {{ selectedModality === 'xray' ? 'Chest X-Ray' : 'Brain MRI' }}
+                    image here</p>
+                <p class="drop-sub">or click to browse • PNG, JPG, JPEG up to 10 MB</p>
+            </div>
+
+            <!-- Preview Box -->
+            <div *ngIf="imagePreviewUrl" class="preview-wrapper">
+                <img [src]="imagePreviewUrl" alt="Uploaded medical scan preview" class="scan-preview" />
+                <div class="file-meta">
+                    <span>{{ selectedFile?.name }}</span>
+                    <span>{{ ((selectedFile?.size || 0) / 1024).toFixed(1) }} KB</span>
+                </div>
+            </div>
+
+            <p *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</p>
+
+            <button type="button" class="analyze-btn" [disabled]="!imagePreviewUrl || isAnalyzing"
+                (click)="runAnalysis()">
+                {{ isAnalyzing ? 'Running Inference...' : 'Run Model Analysis' }}
+            </button>
+        </div>
+
+        <!-- Right Card: Prediction & Explainability Output -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>2. Inference & Grad-CAM Output</h2>
+                <span class="status-pill" [class.ready]="result">{{ result ? 'Complete' : 'Standby' }}</span>
+            </div>
+
+            <div *ngIf="!result && !isAnalyzing" class="empty-state">
+                <p>Upload a scan and click <strong>Run Model Analysis</strong> to view class probabilities and Grad-CAM
+                    attention regions.</p>
+            </div>
+
+            <div *ngIf="isAnalyzing" class="loading-state">
+                <div class="spinner"></div>
+                <p>Preprocessing image & computing activations...</p>
+            </div>
+
+            <div *ngIf="result" class="results-box">
+                <div class="result-row">
+                    <span class="label">Active Pipeline</span>
+                    <span class="value">{{ result.modality }}</span>
+                </div>
+
+                <div class="result-row">
+                    <span class="label">Prediction</span>
+                    <span class="value highlight">{{ result.prediction }}</span>
+                </div>
+
+                <div class="confidence-block">
+                    <div class="conf-header">
+                        <span class="label">Model Confidence</span>
+                        <span class="value">{{ result.confidence }}%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" [style.width.%]="result.confidence"></div>
+                    </div>
+                </div>
+
+                <div class="heatmap-placeholder">
+                    <div class="heatmap-header">
+                        <span>Grad-CAM Spatial Activation Map</span>
+                        <span class="tag">API Pending</span>
+                    </div>
+                    <p>{{ result.notes }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

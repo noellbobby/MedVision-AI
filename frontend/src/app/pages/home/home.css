@@ -1,0 +1,137 @@
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 5rem 8% 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background-color: rgba(53, 214, 232, 0.12);
+    border: 1px solid rgba(53, 214, 232, 0.35);
+    color: #35d6e8;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: 2.75rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+}
+
+.highlight {
+    color: #35d6e8;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    max-width: 680px;
+    margin: 0 auto 2.25rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background-color: #35d6e8;
+    color: #081426;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    border: 1px solid #6d9eff;
+    color: #f8fafc;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(109, 158, 255, 0.15);
+}
+
+/* Modules */
+.modules-section {
+    padding: 2rem 8% 4rem;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.modules-section h2 {
+    text-align: center;
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: #f8fafc;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: #10243b;
+    border: 1px solid rgba(109, 158, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #35d6e8;
+}
+
+.stage-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.stage-1 {
+    background-color: rgba(53, 214, 232, 0.15);
+    color: #35d6e8;
+}
+
+.stage-2 {
+    background-color: rgba(109, 158, 255, 0.15);
+    color: #6d9eff;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
