@@ -6,6 +6,9 @@
             <p>Review prior medical scan evaluations, confidence scores, and modality breakdowns.</p>
         </div>
         <div class="header-actions">
+            <button *ngIf="filteredRecords.length > 0" type="button" class="btn-outline" (click)="exportCsv()">
+                Export CSV
+            </button>
             <button *ngIf="records.length > 0" type="button" class="btn-outline" (click)="clearHistory()">
                 Clear Log
             </button>
