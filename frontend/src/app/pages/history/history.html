@@ -1,11 +1,19 @@
 <section class="history-page">
     <div class="header-row">
         <div>
-            <span class="badge">Session & Archive Log • Sample Data</span>
+            <span class="badge">Local Session Storage • Persistent Log</span>
             <h1>Analysis History</h1>
             <p>Review prior medical scan evaluations, confidence scores, and modality breakdowns.</p>
         </div>
-        <a routerLink="/analyze" class="btn-primary">+ New Analysis</a>
+        <div class="header-actions">
+            <button *ngIf="records.length > 0" type="button" class="btn-outline" (click)="clearHistory()">
+                Clear Log
+            </button>
+            <button *ngIf="records.length === 0" type="button" class="btn-outline" (click)="restoreSamples()">
+                Load Sample Data
+            </button>
+            <a routerLink="/analyze" class="btn-primary">+ New Analysis</a>
+        </div>
     </div>
 
     <!-- Filter Pills -->
@@ -24,7 +32,7 @@
     </div>
 
     <!-- Records Table -->
-    <div class="table-card">
+    <div class="table-card" *ngIf="filteredRecords.length > 0">
         <table class="history-table">
             <thead>
                 <tr>
@@ -51,5 +59,10 @@
                 </tr>
             </tbody>
         </table>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-history" *ngIf="filteredRecords.length === 0">
+        <p>No scan records found for this view. Run a new evaluation on the Analyze page to log results.</p>
     </div>
 </section>

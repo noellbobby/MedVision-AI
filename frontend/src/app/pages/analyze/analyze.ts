@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InferenceService } from '../../services/inference';
+import { HistoryService } from '../../services/history';
 
 interface AnalysisResult {
   modality: string;
@@ -19,6 +20,7 @@ interface AnalysisResult {
 })
 export class Analyze {
   private inferenceService = inject(InferenceService);
+  private historyService = inject(HistoryService);
 
   selectedModality: 'xray' | 'mri' = 'xray';
   selectedFile: File | null = null;
@@ -94,11 +96,15 @@ export class Analyze {
   runAnalysis(): void {
     if (!this.selectedFile || this.isAnalyzing) return;
 
+    const currentFile = this.selectedFile;
+    const modalityLabel: 'Chest X-Ray' | 'Brain MRI' =
+      this.selectedModality === 'xray' ? 'Chest X-Ray' : 'Brain MRI';
+
     this.isAnalyzing = true;
     this.result = null;
     this.errorMessage = null;
 
-    this.inferenceService.analyzeScan(this.selectedFile, this.selectedModality).subscribe({
+    this.inferenceService.analyzeScan(currentFile, this.selectedModality).subscribe({
       next: (res) => {
         this.isAnalyzing = false;
         const gradcamSrc = res.gradcam_base64
@@ -113,9 +119,16 @@ export class Analyze {
           gradcamSrc,
           isDemoFallback: false
         };
+
+        this.historyService.addRecord({
+          fileName: currentFile.name,
+          modality: modalityLabel,
+          prediction: res.prediction,
+          confidence: res.confidence,
+          isDemo: false
+        });
       },
       error: () => {
-        // Fallback if FastAPI backend (localhost:8000) is not running yet
         this.isAnalyzing = false;
         if (this.selectedModality === 'xray') {
           this.result = {
@@ -136,6 +149,14 @@ export class Analyze {
             isDemoFallback: true
           };
         }
+
+        this.historyService.addRecord({
+          fileName: currentFile.name,
+          modality: modalityLabel,
+          prediction: this.result.prediction,
+          confidence: this.result.confidence,
+          isDemo: true
+        });
       }
     });
   }
