@@ -98,8 +98,10 @@
                 <div class="heatmap-placeholder">
                     <div class="heatmap-header">
                         <span>Grad-CAM Spatial Activation Map</span>
-                        <span class="tag">API Pending</span>
+                        <span class="tag">{{ result.isDemoFallback ? 'Demo Fallback' : 'Live API' }}</span>
                     </div>
+                    <img *ngIf="result.gradcamSrc" [src]="result.gradcamSrc" alt="Grad-CAM activation overlay"
+                        class="scan-preview" style="margin-bottom: 0.65rem;" />
                     <p>{{ result.notes }}</p>
                 </div>
             </div>
